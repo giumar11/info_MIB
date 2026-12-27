@@ -19,6 +19,9 @@ import urllib.request
 import urllib.error
 import ssl
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stable_json import write_json_stable  # noqa: E402
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF_DIR = os.path.join(BASE_DIR, "datasets", "raw", "gimbe", "pdf")
 MANIFEST_PATH = os.path.join(PDF_DIR, "manifest.json")
@@ -84,6 +87,83 @@ GIMBE_PDFS = [
     },
     # --- Report Osservatorio GIMBE ---
     {
+        "filename": "Report_Osservatorio_GIMBE_2019.04_Liste_attesa.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2019.04_Liste_attesa.pdf",
+        "category": "osservatorio",
+        "edition": "4/2019",
+        "year": 2019,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2019.06_Mobilita_sanitaria_2017.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2019.06_Mobilita_sanitaria_2017.pdf",
+        "category": "osservatorio",
+        "edition": "6/2019",
+        "year": 2019,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2019.07_Definanziamento_SSN.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2019.07_Definanziamento_SSN.pdf",
+        "category": "osservatorio",
+        "edition": "7/2019",
+        "year": 2019,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2020.01_Ticket_2019.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2020.01_Ticket_2019.pdf",
+        "category": "osservatorio",
+        "edition": "1/2020",
+        "year": 2020,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2020.02_Mobilita_sanitaria_2018.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2020.02_Mobilita_sanitaria_2018.pdf",
+        "category": "osservatorio",
+        "edition": "2/2020",
+        "year": 2020,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2021.01_Impatto_COVID_19_prestazioni_sanitarie.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2021.01_Impatto_COVID_19_prestazioni_sanitarie.pdf",
+        "category": "osservatorio",
+        "edition": "1/2021",
+        "year": 2021,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2021.02_Sicurezza_COVID_19_scuole.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2021.02_Sicurezza_COVID_19_scuole.pdf",
+        "category": "osservatorio",
+        "edition": "2/2021",
+        "year": 2021,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2021.03_Vaccinazione_antinfluenzale_in_Italia.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2021.03_Vaccinazione_antinfluenzale_in_Italia.pdf",
+        "category": "osservatorio",
+        "edition": "3/2021",
+        "year": 2021,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2022.01_Monitoraggio_programmi_elettorali_2022.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2022.01_Monitoraggio_GIMBE_programmi_elettorali_2022.pdf",
+        "category": "osservatorio",
+        "edition": "1/2022",
+        "year": 2022,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2022.02_Adempimenti_LEA_2010-2019.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2022.02_Adempimenti_LEA_2010-2019.pdf",
+        "category": "osservatorio",
+        "edition": "2/2022",
+        "year": 2022,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2022.03_Isterectomie_fibromi_uterini.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2022.03_Isterectomie_fibromi_uterini.pdf",
+        "category": "osservatorio",
+        "edition": "3/2022",
+        "year": 2022,
+    },
+    {
         "filename": "Report_Osservatorio_GIMBE_2023.01_Regionalismo_differenziato.pdf",
         "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2023.01_Regionalismo_differenziato_in_sanita.pdf",
         "category": "osservatorio",
@@ -95,6 +175,13 @@ GIMBE_PDFS = [
         "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2023.04_Ruolo_filiera_healthcare_nel_SSN.pdf",
         "category": "osservatorio",
         "edition": "4/2023",
+        "year": 2023,
+    },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2023.02_Mobilita_sanitaria_2020.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2023.02_Mobilita_sanitaria_2020.pdf",
+        "category": "osservatorio",
+        "edition": "2/2023",
         "year": 2023,
     },
     {
@@ -132,14 +219,23 @@ GIMBE_PDFS = [
         "edition": "2/2025",
         "year": 2025,
     },
+    {
+        "filename": "Report_Osservatorio_GIMBE_2026.01_Mobilita_sanitaria_2023.pdf",
+        "url": "https://www.gimbe.org/osservatorio/Report_Osservatorio_GIMBE_2026.01_Mobilita_sanitaria_2023.pdf",
+        "category": "osservatorio",
+        "edition": "1/2026",
+        "year": 2026,
+    },
 ]
 
 
 def download_pdf(url, filepath, max_retries=3):
     """Download a PDF with retries and exponential backoff."""
+    # Contesto SSL con verifica attiva (il proxy di rete fornisce una CA
+    # bundle che copre tutti gli host). NB: la precedente riga
+    # `ctx.verify_peer = False` era un no-op (attributo inesistente su
+    # SSLContext) e lasciava comunque la verifica attiva.
     ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_peer = False
 
     headers = {
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -153,8 +249,16 @@ def download_pdf(url, filepath, max_retries=3):
             with urllib.request.urlopen(req, context=ctx, timeout=120) as resp:
                 data = resp.read()
 
+                # Rifiuta risposte troppo piccole o non-PDF (es. pagine di
+                # errore HTML) invece di salvarle come download valido.
                 if len(data) < 1000:
-                    print(f"    WARNING: File too small ({len(data)} bytes), may not be valid")
+                    print(f"    WARNING: file troppo piccolo ({len(data)} byte), "
+                          f"scartato")
+                    return None, None
+                if not data[:5].startswith(b"%PDF-"):
+                    print("    WARNING: contenuto non-PDF (probabile pagina di "
+                          "errore HTML), scartato")
+                    return None, None
 
                 with open(filepath, "wb") as f:
                     f.write(data)
@@ -294,16 +398,15 @@ def main():
             time.sleep(1)
 
     # Save manifest
-    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
-        json.dump({
-            "description": "GIMBE Report PDF collection manifest",
-            "download_date": time.strftime("%Y-%m-%d"),
-            "note": "Run 'python3 scripts/download_gimbe_pdfs.py' to download missing PDFs",
-            "total": len(GIMBE_PDFS),
-            "downloaded": success,
-            "failed": failed,
-            "files": manifest,
-        }, f, indent=2, ensure_ascii=False)
+    write_json_stable({
+        "description": "GIMBE Report PDF collection manifest",
+        "download_date": time.strftime("%Y-%m-%d"),
+        "note": "Run 'python3 scripts/download_gimbe_pdfs.py' to download missing PDFs",
+        "total": len(GIMBE_PDFS),
+        "downloaded": success,
+        "failed": failed,
+        "files": manifest,
+    }, MANIFEST_PATH)
 
     print(f"\n{'=' * 70}")
     downloaded = success - skipped
